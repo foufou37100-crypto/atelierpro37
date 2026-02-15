@@ -1,0 +1,199 @@
+/* App-specific styles */
+
+/* Glassmorphism sidebar */
+.sidebar-glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Kanban column */
+.kanban-column {
+  min-width: 300px;
+  max-width: 350px;
+  background: rgba(229, 229, 234, 0.3);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+/* Kanban card */
+.kanban-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  cursor: grab;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.kanban-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+}
+
+.kanban-card.dragging {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  transform: rotate(2deg);
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  color: #86868B;
+}
+
+/* Accordion custom */
+.accordion-trigger {
+  transition: background-color 0.2s ease;
+}
+
+.accordion-trigger:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Modal/Sheet backdrop */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+/* Sale form */
+.sale-form-section {
+  border-bottom: 1px solid #E5E5EA;
+  padding: 1.5rem 0;
+}
+
+.sale-form-section:last-child {
+  border-bottom: none;
+}
+
+/* Total footer */
+.total-footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid #E5E5EA;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Pattern lock canvas */
+.pattern-lock-container {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* Signature pad container */
+.signature-container {
+  background: white;
+  border: 2px dashed #E5E5EA;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.signature-container:hover {
+  border-color: #007AFF;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Table styles */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-table th {
+  background: #F5F5F7;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #86868B;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.data-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #E5E5EA;
+}
+
+.data-table tr:hover td {
+  background: rgba(0, 122, 255, 0.02);
+}
+
+/* Search input with icon */
+.search-input-container {
+  position: relative;
+}
+
+.search-input-container svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #86868B;
+}
+
+.search-input-container input {
+  padding-left: 2.75rem;
+}
+
+/* Toast notifications */
+.toast-success {
+  background: #34C759 !important;
+}
+
+.toast-error {
+  background: #FF3B30 !important;
+}
+
+/* Mobile menu */
+@media (max-width: 768px) {
+  .sidebar-mobile {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .sidebar-mobile.open {
+    transform: translateX(0);
+  }
+}
